@@ -39,8 +39,9 @@ Build executive dashboards with reusable KPI cards.
 | `DonutChart` | Display composition and proportions |
 | `StackedBarChart` | Compare multiple series per category |
 | `ScatterChart` | Explore relationships between numeric variables |
+| `GaugeChart` | Display progress toward a target |
 
-Explore all seven component types in **VisualForge Studio**, the interactive gallery in `apps/gallery`.
+Explore all eight component types in **VisualForge Studio**, the interactive gallery in `apps/gallery`.
 
 ## Requirements
 

@@ -7,7 +7,7 @@ API atual da versão `v0.1.0-alpha.0`, para uso dentro do workspace. O pacote ai
 ## Importação
 
 ```tsx
-import { KpiCard, BarChart, LineChart, AreaChart, DonutChart, StackedBarChart, ScatterChart } from '@visualforge/react';
+import { KpiCard, BarChart, LineChart, AreaChart, DonutChart, StackedBarChart, ScatterChart, GaugeChart } from '@visualforge/react';
 ```
 
 ## KpiCard
@@ -80,14 +80,16 @@ Cada ponto deve conter:
 
 ### Exemplo
 
-    <ScatterChart
-      data={[
-        { x: 10, y: 20, name: "Produto A" },
-        { x: 30, y: 40, name: "Produto B" },
-      ]}
-      accessibilityLabel="Correlação de vendas"
-      accessibilityDescription="Relação entre duas medidas numéricas"
-    />
+```tsx
+<ScatterChart
+  data={[
+    { x: 10, y: 20, name: "Produto A" },
+    { x: 30, y: 40, name: "Produto B" },
+  ]}
+  accessibilityLabel="Correlação de vendas"
+  accessibilityDescription="Relação entre duas medidas numéricas"
+/>
+```
 
 ### Comportamento
 
@@ -98,6 +100,41 @@ Quando não existem pontos válidos, apresenta `No data available`.
 O gráfico possui identificação acessível e aceita uma descrição opcional.
 
 Utiliza `ResponsiveContainer` do Recharts; portanto, o elemento pai precisa oferecer largura utilizável.
+
+## GaugeChart
+
+Exibe o progresso em relação a uma meta usando um indicador semicircular.
+
+| Propriedade | Tipo | Obrigatória | Padrão |
+| --- | --- | --- | --- |
+| `value` | `number` | Sim | — |
+| `min` | `number` | Não | `0` |
+| `max` | `number` | Não | `100` |
+| `label` | `string` | Não | Não exibido |
+| `color` | `string` | Não | `#22D3EE` |
+| `trackColor` | `string` | Não | `#334155` |
+| `height` | `number` | Não | `240` |
+| `accessibilityLabel` | `string` | Não | Gerado a partir do rótulo, valor e intervalo |
+| `accessibilityDescription` | `string` | Não | Não definido |
+
+```tsx
+<GaugeChart
+  value={76}
+  min={0}
+  max={100}
+  label="Meta atingida"
+  accessibilityLabel="Progresso da meta"
+  accessibilityDescription="76 por cento da meta atingida"
+/>
+```
+
+O percentual exibido é calculado com base no intervalo definido.
+Valores fora do intervalo são limitados para o cálculo visual.
+O componente apresenta um estado vazio quando o valor ou os
+limites não são finitos, ou quando `max` não é maior que `min`.
+
+O gráfico utiliza `ResponsiveContainer`; o contêiner pai
+precisa oferecer largura utilizável.
 
 ## Limitações
 

@@ -64,7 +64,33 @@ npm run build
 - `test`: executa os testes automatizados.
 - `build`: compila a biblioteca React e gera a versão de produção da galeria.
 
-## 7. Conhecer os componentes
+## 7. Validar o consumidor externo
+
+A VisualForge possui uma aplicação de exemplo em `examples/external-consumer`, desenvolvida com React, TypeScript e Vite.
+
+Esse exemplo demonstra como consumir os componentes da biblioteca em uma aplicação independente.
+
+Para verificar a integração, execute na raiz do repositório:
+
+```bash
+npm run verify:external
+```
+
+O processo automatizado:
+
+1. Compila a biblioteca React.
+2. Gera um pacote local utilizando `npm pack`.
+3. Cria um ambiente temporário e isolado.
+4. Instala as dependências e o pacote gerado.
+5. Verifica os arquivos JavaScript e as declarações TypeScript.
+6. Compila a aplicação consumidora.
+7. Remove o ambiente temporário.
+
+**Importante:** essa verificação não publica a biblioteca no npm.
+
+Ela permite validar a integração externa antes da distribuição pública.
+
+## 8. Conhecer os componentes
 
 Leia a [referência técnica em português](components.md). Para contribuir, siga o [guia de contribuição](../../CONTRIBUTING.pt-BR.md).
 
