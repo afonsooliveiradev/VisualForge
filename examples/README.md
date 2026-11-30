@@ -1,76 +1,67 @@
 # VisualForge — Integration Examples
 
-This directory is reserved for integration examples demonstrating how to consume `@visualforge/react` in React applications.
+This directory contains examples demonstrating how to consume
+`@visualforge/react` in React applications.
 
 ## Current status
 
-VisualForge is currently in private alpha (`0.1.0-alpha.0`).
+VisualForge is in private alpha (`0.1.0-alpha.0`).
+The package is not published to the public npm registry.
 
-The React package can be built locally, but it is not published to the npm registry.
+## External consumer
 
-There is no standalone integration application in this directory yet.
+The `external-consumer` directory contains a standalone React,
+TypeScript, and Vite application.
 
-## Explore the components
+It demonstrates:
 
-The existing gallery is the recommended starting point for exploring the component library.
+- Importing `KpiCard` and `BarChart`.
+- Importing the `ChartDataPoint` TypeScript type.
+- Reading `VISUALFORGE_VERSION`.
+- Building an application that consumes the packaged library.
+
+## Automated verification
 
 From the repository root:
 
 ```bash
 npm ci
+npm run verify:external
+```
+
+The verification script:
+
+1. Builds `@visualforge/react`.
+2. Generates a local npm tarball using `npm pack`.
+3. Creates an isolated temporary consumer.
+4. Installs the consumer dependencies and packaged library.
+5. Verifies JavaScript and TypeScript declaration files.
+6. Builds the external React application.
+7. Removes the temporary directory.
+
+This validates local package consumption.
+It does not publish the library to npm.
+
+## Explore the gallery
+
+```bash
 npm run build -w @visualforge/react
 npm run dev
 ```
 
-Open the local address displayed by Vite.
+Open the local URL displayed by Vite.
 
-The gallery demonstrates the components within the repository's npm workspace.
+## Documentation
 
-## Build the library
+- [Component API](../docs/components.md)
+- [React package](../packages/react/README.md)
+- [Contributing](../CONTRIBUTING.md)
 
-To generate the compiled package:
+## Limitations
 
-```bash
-npm run build -w @visualforge/react
-```
-
-The build generates:
-
-- `packages/react/dist/index.js` — JavaScript entry point
-- `packages/react/dist/index.d.ts` — TypeScript declarations
-
-The package exports are defined in `packages/react/package.json`.
-
-## Local integration
-
-The package is configured for consumption through its compiled exports.
-
-Developers can inspect the package API and build artifacts before integrating it into another React application.
-
-The package has not yet been published to npm. Installation and compatibility in independent applications require separate validation.
-
-For the public component API, see [Component Reference](../docs/components.md).
-
-For package-specific information, see [React Package README](../packages/react/README.md).
-
-## Planned examples
-
-Future iterations may include:
-
-- A standalone React dashboard
-- Local package installation using an npm tarball
-- Integration with JSON datasets
-- Integration with REST APIs
-- Responsive dashboard layouts
-- Advanced component composition
-
-These examples are planned and should not be considered implemented features.
-
-## Contributing
-
-Suggestions and contributions are welcome.
-
-See the [Contributing Guide](../CONTRIBUTING.md).
+- The package is private and not available on the npm registry.
+- The external example is intended for integration verification.
+- Component APIs may change during the alpha phase.
 
 ---
 

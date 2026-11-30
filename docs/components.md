@@ -6,13 +6,14 @@ This reference describes the current `@visualforge/react` workspace API in Visua
 
 ```tsx
 import {
-  KpiCard, BarChart, LineChart, AreaChart, DonutChart, StackedBarChart, ScatterChart,
+  KpiCard, BarChart, LineChart, AreaChart, DonutChart, StackedBarChart, ScatterChart, GaugeChart,
 } from '@visualforge/react';
 import type {
   KpiCardProps, ChartDataPoint, BarChartProps, LineChartProps,
   AreaChartProps, DonutDataPoint, DonutChartProps,
   StackedBarDataPoint, StackedBarSeries, StackedBarChartProps,
   ScatterDataPoint, ScatterChartProps,
+  GaugeChartProps,
 } from '@visualforge/react';
 ```
 
@@ -129,11 +130,13 @@ Displays relationships between numeric X and Y values.
 
 ### Data type
 
-    interface ScatterDataPoint {
-      x: number;
-      y: number;
-      name?: string;
-    }
+```ts
+interface ScatterDataPoint {
+  x: number;
+  y: number;
+  name?: string;
+}
+```
 
 ### Props
 
@@ -147,14 +150,16 @@ Displays relationships between numeric X and Y values.
 
 ### Example
 
-    <ScatterChart
-      data={[
-        { x: 10, y: 20, name: "A" },
-        { x: 30, y: 40, name: "B" },
-      ]}
-      accessibilityLabel="Sales correlation"
-      accessibilityDescription="Relationship between numeric measures"
-    />
+```tsx
+<ScatterChart
+  data={[
+    { x: 10, y: 20, name: "A" },
+    { x: 30, y: 40, name: "B" },
+  ]}
+  accessibilityLabel="Sales correlation"
+  accessibilityDescription="Relationship between numeric measures"
+/>
+```
 
 ### Behavior
 
@@ -165,6 +170,41 @@ If no valid points remain, the component displays `No data available`.
 The chart supports an accessible label and an optional accessibility description.
 
 It uses Recharts `ResponsiveContainer`, so its parent must provide usable width.
+
+## GaugeChart
+
+Displays progress toward a target using a semicircular gauge.
+
+| Prop | Type | Required | Default |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | — |
+| `min` | `number` | No | `0` |
+| `max` | `number` | No | `100` |
+| `label` | `string` | No | Not displayed |
+| `color` | `string` | No | `#22D3EE` |
+| `trackColor` | `string` | No | `#334155` |
+| `height` | `number` | No | `240` |
+| `accessibilityLabel` | `string` | No | Generated from the label, value and range |
+| `accessibilityDescription` | `string` | No | Not defined |
+
+```tsx
+<GaugeChart
+  value={76}
+  min={0}
+  max={100}
+  label="Goal achieved"
+  accessibilityLabel="Goal achievement"
+  accessibilityDescription="76 percent of the goal achieved"
+/>
+```
+
+The displayed percentage is calculated from the configured range.
+Values outside the range are clamped for the visual calculation.
+The component displays an empty state when the value or range
+is not finite, or when `max` is not greater than `min`.
+
+The component uses `ResponsiveContainer`; its parent must
+provide usable width.
 
 ## Current alpha limitations
 

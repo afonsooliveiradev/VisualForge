@@ -105,7 +105,6 @@ try {
       "install",
       tarball,
       "--no-save",
-      "--package-lock=false",
       "--workspaces=false",
       "--no-audit",
       "--no-fund",

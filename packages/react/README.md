@@ -12,7 +12,7 @@ Part of the [VisualForge](https://github.com/afonsooliveiradev/VisualForge) open
 
 `@visualforge/react` provides reusable UI and data visualization components built with React, TypeScript, and Recharts.
 
-The current alpha includes seven components:
+The current alpha includes eight components:
 
 | Component | Purpose |
 | --- | --- |
@@ -23,6 +23,7 @@ The current alpha includes seven components:
 | `DonutChart` | Visualize proportions |
 | `StackedBarChart` | Compare stacked data series |
 | `ScatterChart` | Explore relationships between numeric variables |
+| `GaugeChart` | Display progress toward a target |
 
 ## Requirements
 
@@ -124,6 +125,7 @@ The package exports:
 - `DonutChart`
 - `StackedBarChart`
 - `ScatterChart`
+- `GaugeChart`
 
 ### TypeScript types
 
@@ -139,6 +141,7 @@ The package exports:
 - `StackedBarChartProps`
 - `ScatterDataPoint`
 - `ScatterChartProps`
+- `GaugeChartProps`
 
 ### Version
 

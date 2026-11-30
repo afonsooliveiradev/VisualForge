@@ -45,6 +45,7 @@ Construa dashboards executivos com cartões de indicadores reutilizáveis.
 | `DonutChart` | Composição e proporções |
 | `StackedBarChart` | Comparação de séries empilhadas |
 | `ScatterChart` | Relações entre variáveis numéricas |
+| `GaugeChart` | Progresso em relação a uma meta |
 
 ## Requisitos
 
